@@ -20,4 +20,10 @@
     <string name="status_running">Running since %1$s. Stops by itself at %2$s.</string>
     <string name="need_area">Enter your state and area to start.</string>
     <string name="withdraw_label">Withdraw and delete local data</string>
+    <string name="history_title">Recorded sessions</string>
+    <string name="no_sessions">No sessions yet.</string>
+    <string name="delete_label">Delete</string>
+    <string name="delete_confirm">Delete this session from your phone?</string>
+    <string name="export_label">Export my data</string>
+    <string name="export_subject">My market research sessions</string>
 </resources>

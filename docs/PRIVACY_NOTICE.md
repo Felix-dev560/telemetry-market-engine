@@ -21,7 +21,7 @@ This app is a final-year research project. It asks people to share a small amoun
 - Taking part is optional. You tick a box and press Start. Until then, nothing is recorded.
 - You can stop at any time with "Stop session". A session also stops by itself after 30 minutes.
 - "Withdraw and delete local data" removes your participant ID and every session stored on your phone.
-- You can ask for your data to be exported or deleted. Export and delete will be added in a later version.
+- You can export your sessions from the app as a text file, and delete any single session from your phone.
 - Taking part is free, and no payment is made.
 
 ## Who sees the data

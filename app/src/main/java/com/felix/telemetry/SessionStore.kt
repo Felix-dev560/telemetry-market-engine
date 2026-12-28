@@ -48,6 +48,16 @@ class SessionStore(context: Context) {
         save(all().map { if (it.endedAt == null) it.copy(endedAt = minOf(now, it.endsAt)) else it })
     }
 
+    fun delete(id: String) {
+        save(all().filter { it.id != id })
+    }
+
+    fun exportArray(): JSONArray {
+        val arr = JSONArray()
+        all().forEach { arr.put(toJson(it)) }
+        return arr
+    }
+
     fun clear() {
         prefs.edit().clear().apply()
     }
