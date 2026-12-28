@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Market Insights</string>
+    <string name="consent_title">Help with a market research study</string>
+    <string name="consent_body">You can choose to log the kinds of products you look for and buy. The study uses this to show what people in each area are interested in. Taking part is optional and free. Nothing is recorded until you press Start.</string>
+    <string name="privacy_summary">We collect: the categories you choose, the start and end times you record, the state and area you pick, and a random ID that is not linked to your phone. We never collect your browsing history, other apps, messages, bank details or precise GPS. You can stop at any time.</string>
+    <string name="agree_label">I have read this and agree to take part</string>
+    <string name="start_label">Start</string>
+    <string name="decline_label">No thanks</string>
+    <string name="home_title">You are taking part</string>
+    <string name="home_body">Thank you. Data collection is not switched on in this first version. You can stop taking part at any time.</string>
+    <string name="withdraw_label">Withdraw and stop</string>
+</resources>
