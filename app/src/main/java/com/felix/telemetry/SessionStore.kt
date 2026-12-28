@@ -12,10 +12,12 @@ data class Session(
     val area: String,
     val startedAt: Long,
     val endsAt: Long,   // the session stops by itself at this time
-    val endedAt: Long?  // null while the session is running
+    val endedAt: Long?, // null while the session is running
+    val locationCheck: String = "unchecked", // "ok", "mock" or "unchecked"
+    val synced: Boolean = false
 )
 
-/** Keeps the sessions the person chooses to record. Everything stays on this phone for now. */
+/** Keeps the sessions the person records on this phone until they are sent. */
 class SessionStore(context: Context) {
     private val prefs = context.getSharedPreferences("sessions", Context.MODE_PRIVATE)
 
@@ -30,7 +32,7 @@ class SessionStore(context: Context) {
         return all().firstOrNull { it.endedAt == null }
     }
 
-    fun start(category: String, state: String, area: String, now: Long = System.currentTimeMillis()) {
+    fun start(category: String, state: String, area: String, locationCheck: String, now: Long = System.currentTimeMillis()) {
         require(running(now) == null) { "A session is already running" }
         val session = Session(
             id = UUID.randomUUID().toString(),
@@ -39,7 +41,8 @@ class SessionStore(context: Context) {
             area = area,
             startedAt = now,
             endsAt = now + SESSION_MS,
-            endedAt = null
+            endedAt = null,
+            locationCheck = locationCheck
         )
         save(all() + session)
     }
@@ -50,6 +53,13 @@ class SessionStore(context: Context) {
 
     fun delete(id: String) {
         save(all().filter { it.id != id })
+    }
+
+    /** Finished sessions that have not been sent yet. */
+    fun unsynced(): List<Session> = all().filter { it.endedAt != null && !it.synced }
+
+    fun markSynced(ids: Set<String>) {
+        save(all().map { if (it.id in ids) it.copy(synced = true) else it })
     }
 
     fun exportArray(): JSONArray {
@@ -72,11 +82,12 @@ class SessionStore(context: Context) {
 
     private fun save(list: List<Session>) {
         val arr = JSONArray()
-        list.forEach { arr.put(toJson(it)) }
+        list.forEach { arr.put(persistJson(it)) }
         prefs.edit().putString(KEY, arr.toString()).apply()
     }
 
-    private fun toJson(s: Session): JSONObject = JSONObject().apply {
+    /** The shape the server expects when sending or exporting a session. */
+    fun toJson(s: Session): JSONObject = JSONObject().apply {
         put("id", s.id)
         put("category", s.category)
         put("state", s.state)
@@ -84,6 +95,11 @@ class SessionStore(context: Context) {
         put("startedAt", s.startedAt)
         put("endsAt", s.endsAt)
         put("endedAt", s.endedAt ?: JSONObject.NULL)
+        put("locationCheck", s.locationCheck)
+    }
+
+    private fun persistJson(s: Session): JSONObject = toJson(s).apply {
+        put("synced", s.synced)
     }
 
     private fun fromJson(o: JSONObject) = Session(
@@ -93,7 +109,9 @@ class SessionStore(context: Context) {
         area = o.getString("area"),
         startedAt = o.getLong("startedAt"),
         endsAt = o.getLong("endsAt"),
-        endedAt = if (o.isNull("endedAt")) null else o.getLong("endedAt")
+        endedAt = if (o.isNull("endedAt")) null else o.getLong("endedAt"),
+        locationCheck = o.optString("locationCheck", "unchecked"),
+        synced = o.optBoolean("synced", false)
     )
 
     companion object {

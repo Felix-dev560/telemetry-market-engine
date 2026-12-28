@@ -124,11 +124,11 @@
             android:text="@string/export_label" />
 
         <Button
-            android:id="@+id/withdrawButton"
+            android:id="@+id/settingsButton"
             style="@style/GhostButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="@string/withdraw_label" />
+            android:layout_marginTop="8dp"
+            android:text="@string/settings_label" />
     </LinearLayout>
 </ScrollView>

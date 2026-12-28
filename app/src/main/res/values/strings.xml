@@ -1,14 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Market Insights</string>
+
     <string name="consent_title">Help with a market research study</string>
-    <string name="consent_body">You can choose to log the kinds of products you look for and buy. The study uses this to show what people in each area are interested in. Taking part is optional and free. Nothing is recorded until you press Start.</string>
-    <string name="privacy_summary">We collect: the categories you choose, the start and end times you record, the state and area you pick, and a random ID that is not linked to your phone. We never collect your browsing history, other apps, messages, bank details or precise GPS. You can stop at any time.</string>
+    <string name="consent_body">You can choose to log the kinds of products you look for and buy. The study uses this to show what people in each area are interested in. Taking part is optional and free. Nothing is recorded until you start a session.</string>
+    <string name="privacy_summary">We collect: your email and password, the categories you choose, the start and end times of each session, the state and area you pick, and whether your phone reports a fake location. We never collect your browsing history, other apps, messages, bank details or your precise location. You can switch collection off or delete your account at any time.</string>
     <string name="agree_label">I have read this and agree to take part</string>
-    <string name="start_label">Start</string>
+    <string name="start_label">Continue</string>
     <string name="decline_label">No thanks</string>
+
+    <string name="auth_title">Your account</string>
+    <string name="auth_body">Create an account to take part, or log in if you already have one.</string>
+    <string name="email_hint">Email</string>
+    <string name="password_hint">Password (at least 8 characters)</string>
+    <string name="create_label">Create account</string>
+    <string name="login_label">Log in</string>
+    <string name="network_error">Could not reach the server. Check your internet connection.</string>
+
     <string name="home_title">Log a session</string>
-    <string name="home_body">Choose what you are looking for and where you are. A session stops by itself after 30 minutes, or when you press Stop. Sessions stay on this phone in this version.</string>
+    <string name="home_body">Choose what you are looking for and where you are. A session stops by itself after 30 minutes, or when you press Stop. When you start, the app checks once whether your phone is reporting a fake location.</string>
     <string name="category_label">What are you looking for?</string>
     <string name="state_label">State</string>
     <string name="state_hint">For example, Benue</string>
@@ -19,11 +29,20 @@
     <string name="status_idle">Not running. Sessions recorded on this phone: %1$d</string>
     <string name="status_running">Running since %1$s. Stops by itself at %2$s.</string>
     <string name="need_area">Enter your state and area to start.</string>
-    <string name="withdraw_label">Withdraw and delete local data</string>
     <string name="history_title">Recorded sessions</string>
     <string name="no_sessions">No sessions yet.</string>
     <string name="delete_label">Delete</string>
     <string name="delete_confirm">Delete this session from your phone?</string>
     <string name="export_label">Export my data</string>
     <string name="export_subject">My market research sessions</string>
+    <string name="settings_label">Settings</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="collect_label">Collect my sessions</string>
+    <string name="collect_hint">When this is off, nothing you record is sent to the study.</string>
+    <string name="logout_label">Log out</string>
+    <string name="logout_hint">Sessions that have not been sent yet are deleted from this phone when you log out.</string>
+    <string name="delete_account_label">Delete my account</string>
+    <string name="delete_account_confirm">This deletes your account and every session stored for you on the server. This cannot be undone.</string>
+    <string name="back_label">Back</string>
 </resources>

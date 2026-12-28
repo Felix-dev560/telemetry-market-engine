@@ -11,10 +11,23 @@ A consent-based market research app for a final-year project. People choose to t
 
 See [docs/PRIVACY_NOTICE.md](docs/PRIVACY_NOTICE.md) for what is and is not collected.
 
+## Layout
+
+- `app/`: the Android app (consent, login, settings, session diary, sending sessions).
+- `api/`: server routes for signup, login, refresh, settings, sessions and account deletion (Vercel functions).
+- `lib/`: shared server helpers.
+- `supabase/`: database schema and the account migration.
+- `docs/PRIVACY_NOTICE.md`: what is and is not collected.
+
+## Setup on Vercel and Supabase
+
+1. Run `supabase/schema.sql`, then `supabase/migration_accounts.sql`, once each in the Supabase SQL Editor.
+2. In Vercel, set `SUPABASE_URL`, `SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY`, then redeploy.
+
 ## Status
 
-- Version 0.2.0: consent screen, session diary (category, state, area, 30-minute sessions kept on the phone), withdrawal, and an APK build workflow.
-- Sessions are not yet sent to the research database. Only the local diary is built.
+- Version 0.3.0: consent, account (email and password), settings with a collecting switch, session diary, sending sessions to the server, location check (fake GPS only), and account deletion.
+- The admin dashboard is not built yet.
 
 ## Build
 
