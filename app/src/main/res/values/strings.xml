@@ -7,7 +7,17 @@
     <string name="agree_label">I have read this and agree to take part</string>
     <string name="start_label">Start</string>
     <string name="decline_label">No thanks</string>
-    <string name="home_title">You are taking part</string>
-    <string name="home_body">Thank you. Data collection is not switched on in this first version. You can stop taking part at any time.</string>
-    <string name="withdraw_label">Withdraw and stop</string>
+    <string name="home_title">Log a session</string>
+    <string name="home_body">Choose what you are looking for and where you are. A session stops by itself after 30 minutes, or when you press Stop. Sessions stay on this phone in this version.</string>
+    <string name="category_label">What are you looking for?</string>
+    <string name="state_label">State</string>
+    <string name="state_hint">For example, Benue</string>
+    <string name="area_label">Local government area</string>
+    <string name="area_hint">For example, Gboko</string>
+    <string name="start_session_label">Start session</string>
+    <string name="stop_label">Stop session</string>
+    <string name="status_idle">Not running. Sessions recorded on this phone: %1$d</string>
+    <string name="status_running">Running since %1$s. Stops by itself at %2$s.</string>
+    <string name="need_area">Enter your state and area to start.</string>
+    <string name="withdraw_label">Withdraw and delete local data</string>
 </resources>

@@ -13,8 +13,8 @@ See [docs/PRIVACY_NOTICE.md](docs/PRIVACY_NOTICE.md) for what is and is not coll
 
 ## Status
 
-- Version 0.1.0: consent screen, withdrawal, and an APK build workflow.
-- Data collection is not yet built.
+- Version 0.2.0: consent screen, session diary (category, state, area, 30-minute sessions kept on the phone), withdrawal, and an APK build workflow.
+- Sessions are not yet sent to the research database. Only the local diary is built.
 
 ## Build
 

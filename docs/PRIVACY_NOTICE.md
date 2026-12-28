@@ -19,7 +19,8 @@ This app is a final-year research project. It asks people to share a small amoun
 ## Your choices
 
 - Taking part is optional. You tick a box and press Start. Until then, nothing is recorded.
-- You can stop at any time with "Withdraw and stop".
+- You can stop at any time with "Stop session". A session also stops by itself after 30 minutes.
+- "Withdraw and delete local data" removes your participant ID and every session stored on your phone.
 - You can ask for your data to be exported or deleted. Export and delete will be added in a later version.
 - Taking part is free, and no payment is made.
 
@@ -33,4 +34,4 @@ Nigeria's Data Protection Act 2023 applies. Your consent is the basis for collec
 
 ## Status
 
-This is the first version. It contains the consent screen only. Data collection is added in later versions, and this notice will be updated before each one.
+This version has the consent screen, the session diary and withdrawal. Sessions are kept on your phone only. Sending them to the research database is added in a later version, and this notice will be updated before that happens.
