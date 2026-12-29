@@ -32,3 +32,8 @@ create index if not exists sessions_area_idx on public.sessions (state, area);
 
 alter table public.participants enable row level security;
 alter table public.sessions enable row level security;
+
+-- Let the server (service role key) read and write these tables.
+-- Needed on a fresh project; without it sign-up fails with "permission denied".
+grant select, insert, update, delete on public.participants to service_role;
+grant select, insert, update, delete on public.sessions to service_role;
