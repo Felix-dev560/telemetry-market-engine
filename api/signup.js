@@ -17,7 +17,7 @@ export default async function handler(req, res) {
   const { error: rowError } = await admin.from('participants').insert({ id: data.user.id });
   if (rowError) {
     await admin.auth.admin.deleteUser(data.user.id);
-    return res.status(500).json({ error: 'Could not finish creating the account. Try again.' });
+    return res.status(500).json({ error: 'DEBUG: ' + (rowError.message || 'unknown') + ' | ' + (rowError.details || '') + ' | ' + (rowError.hint || '') });
   }
   return res.status(201).json({ ok: true });
 }
